@@ -37,3 +37,10 @@ sequenceDiagram
 - **Correction loop:** when a rule is violated, the agent receives an explanation and can retry in the right order or rephrase its reason.
 - **Already checked:** if the agent asks for a test that has already been run, the investigation returns the saved result without querying the archive again.
 - **Unavailable archives:** if a data archive cannot be reached or is not connected yet, the test is recorded as *skipped* and listed under missing data (when required), so the check continues.
+
+## Design decisions
+
+| Problem | Alternatives | Decision | Consequence |
+|---|---|---|---|
+| Who makes sure the tests run in the right order? | Only the agent's instructions, which the LLM may ignore. | The investigation rejects a wrong call and says what to fix, so the rule always holds. | The agent can correct itself, at the cost of extra LLM calls. |
+| What if an archive does not answer? | Stop the whole check. | Mark the test as *skipped* and go on, so the user still gets a report. | Without a required test the verdict cannot be *likely planet*. |

@@ -19,3 +19,10 @@ NotChecked --> [*]
 Closed --> [*]
 @enduml
 ```
+
+## Design decisions
+
+| Problem | Alternatives | Decision | Consequence |
+|---|---|---|---|
+| Which object has the states? | Candidate: only the catalogs change its status. Report: never changes once built. | The investigation, because it changes during a check. | The verdict is not a state but the result of a check. |
+| What if the candidate cannot be loaded? | Stop with an error, or build an empty report. | End as *Not checked* with the reason, so the user knows what is missing (FR-02). | When several candidates are checked, the others still get their reports (UC-03). |
